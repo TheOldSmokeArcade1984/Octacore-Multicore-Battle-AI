@@ -1,53 +1,35 @@
-const CACHE_NAME = 'octacore-cache-v12';
-
-// Elenco esatto di tutti i file che compongono il gioco
+// Una copia per installazione, senza toccare le cache degli altri cabinati.
+const SCOPE = self.registration.scope;
+const CACHE_NAME = 'octacore:' + SCOPE + ':v13';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.jpg'
+  './icon-512.png'
 ];
+const GAME_PATHS = new Set(urlsToCache.map(path => new URL(path, SCOPE).pathname));
 
-// FASE 1: Installazione (Scarica i file e li salva nella cache del telefono/PC)
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('Cache neurale locale v12 aperta con successo');
-        return cache.addAll(urlsToCache);
-      })
-  );
+  const requests = urlsToCache.map(path => new Request(new URL(path, SCOPE), { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(requests)));
 });
 
-// FASE 2: Intercettazione (Quando il gioco chiede un file, lo cerca prima in cache)
+// Attivazione naturale alla chiusura delle vecchie schede. Nessuna pulizia globale.
 self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        // Se il file esiste nella cache, servilo direttamente (Offline mode)
-        if (response) {
-          return response;
-        }
-        // Altrimenti, prova a scaricarlo da internet
-        return fetch(event.request);
-      })
-  );
-});
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || request.headers.has('Range') ||
+      url.origin !== self.location.origin || !GAME_PATHS.has(url.pathname)) return;
 
-// FASE 3: Attivazione (Pulisce i vecchi file se hai aggiornato la versione della cache)
-self.addEventListener('activate', event => {
-  const cacheWhitelist = [CACHE_NAME];
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
-            console.log('Cancellazione vecchi settori di memoria PWA...');
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
-  );
+  event.respondWith((async () => {
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      const saved = await cache.match(request, { ignoreSearch: true });
+      if (saved) return saved;
+    } catch {
+      // Se il browser limita la memoria locale, resta disponibile la rete.
+    }
+    return fetch(request);
+  })());
 });
