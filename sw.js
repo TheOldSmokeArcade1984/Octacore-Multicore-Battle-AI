@@ -1,6 +1,6 @@
 // Una copia per installazione, senza toccare le cache degli altri cabinati.
 const SCOPE = self.registration.scope;
-const CACHE_NAME = 'octacore:' + SCOPE + ':v13';
+const CACHE_NAME = 'octacore:' + SCOPE + ':v14';
 const urlsToCache = [
   './',
   './index.html',

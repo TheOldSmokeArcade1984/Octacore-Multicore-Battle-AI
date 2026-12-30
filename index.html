@@ -125,6 +125,9 @@
         .typewriter-text { color: var(--ph-bright); text-shadow: 0 0 8px var(--ph-bright); font-size: clamp(0.9rem, 3.5vw, 1.4rem); line-height: 1.8; font-family: inherit; min-height: 100px; text-align: center; margin: 20px auto; }
 
         #setup-screen { position: absolute; inset: 0; z-index: 25000; background-color: var(--bg-color); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center; transition: all 1s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; }
+        #setup-screen:not(.booting) { overflow-y: auto; justify-content: safe center; }
+        #guide-choice { margin-top: 10px; cursor: pointer; color: var(--ph-main); }
+        #guide-choice input { accent-color: var(--ph-main); }
         #setup-screen.booting { top: auto; bottom: 0; height: 8px; padding: 0; background: var(--ph-bright); box-shadow: 0 -5px 25px var(--ph-main); border: none; }
         #setup-screen.booting > * { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 
@@ -325,6 +328,10 @@
             <button class="sys-btn active-opt" onclick="setPerf('perf-mid', this)" id="t-perf-mid">BILANCIATO</button>
             <button class="sys-btn" onclick="setPerf('perf-high', this)" id="t-perf-high">ULTRA</button>
         </div>
+        <label id="guide-choice" class="hidden">
+            <input type="checkbox" id="replay-guide" autocomplete="off">
+            <span id="guide-label">Mostra la guida</span>
+        </label>
         <button class="sys-btn" onclick="startBootSequence()" id="t-boot">INIZIALIZZA SISTEMA</button>
     </div>
 
@@ -373,7 +380,7 @@
                     <div class="setup-title v-text" id="t-tut-title" style="color:var(--ph-main); margin-bottom:0;">SYSTEM_GUIDE</div>
                     <div id="tut-typewriter-text" class="typewriter-text v-text" style="margin:20px;"></div>
                     <div class="wipe-buttons active" style="margin-top:0;">
-                        <button class="sys-btn" onclick="closeTutorial()" id="t-tut-start" style="opacity:0; pointer-events:none;">[ START HACK ]</button>
+                        <button class="sys-btn" onclick="closeTutorial()" id="t-tut-start" disabled style="opacity:0; pointer-events:none;">[ START HACK ]</button>
                     </div>
                 </div>
             </div>
@@ -505,7 +512,7 @@
             manifesto: "Il Sistema osserva ma non registra.\nLa privacy è locale, la presenza è globale.\nLa libertà è nel codice che non dipende da nulla.",
             wipeWarn: "ATTENZIONE: FORMATTAZIONE DATABASE NEURALE IN CORSO.\nI DATI DI APPRENDIMENTO E I SETTORI RISOLTI VERRANNO PERSI.\n\nPROCEDERE CON L'OVERRIDE GLOBALE?",
             bootLogs: ["INIZIALIZZAZIONE FOSFORI VERDI...", "BYPASS FIREWALL: [ OK ]", "UPLINK QUANTICO: [ OK ]"],
-            tutorialTitle: "SYSTEM_GUIDE", tutorialBtn: "[ AVVIA HACK ]",
+            guideLabel: "Mostra la guida", tutorialTitle: "SYSTEM_GUIDE", tutorialBtn: "[ AVVIA HACK ]",
             tutorialText: "OBIETTIVO: Allinea i nodi per superare le difese (3 o 4 in fila).\nCOMANDI: Trascina lo sfondo per ruotare, tocca un nodo per iniettare i dati.\nIA: Il Sistema apprende dalle tue mosse.\nWIPE DB: Formatta la memoria dell'IA e i settori completati.",
             thinking: "STO PENSANDO..."
         },
@@ -521,7 +528,7 @@
             manifesto: "The System watches but does not record.\nPrivacy is local, presence is global.\nFreedom is in code that depends on nothing.",
             wipeWarn: "WARNING: NEURAL DATABASE FORMAT IN PROGRESS.\nLEARNING DATA AND SOLVED SECTORS WILL BE LOST.\n\nPROCEED WITH GLOBAL OVERRIDE?",
             bootLogs: ["INITIATING GREEN PHOSPHOR MODE...", "BYPASSING FIREWALLS: [ OK ]", "QUANTUM UPLINK: [ OK ]"],
-            tutorialTitle: "SYSTEM_GUIDE", tutorialBtn: "[ START HACK ]",
+            guideLabel: "Show tutorial", tutorialTitle: "SYSTEM_GUIDE", tutorialBtn: "[ START HACK ]",
             tutorialText: "OBJECTIVE: Align nodes to breach defenses (3 or 4 in a row).\nCONTROLS: Drag background to rotate, tap a node to inject data.\nAI: The System learns from your moves.\nWIPE DB: Formats AI memory and cleared sectors.",
             thinking: "THINKING..."
         },
@@ -537,7 +544,7 @@
             manifesto: "El Sistema observa pero no registra.\nLa privacidad es local, la presencia es global.\nLa libertad está en el código que no depende de nada.",
             wipeWarn: "ADVERTENCIA: FORMATO DE BASE DE DATOS NEURONAL EN CURSO.\nLOS DATOS DE APRENDIZAJE SE PERDERÁN.\n\n¿PROCEDER CON LA ANULACIÓN GLOBAL?",
             bootLogs: ["INICIANDO MODO FÓSFORO VERDE...", "OMITIENDO FIREWALLS: [ OK ]", "ENLACE CUÁNTICO: [ OK ]"],
-            tutorialTitle: "GUÍA_DEL_SISTEMA", tutorialBtn: "[ INICIAR HACK ]",
+            guideLabel: "Mostrar guía", tutorialTitle: "GUÍA_DEL_SISTEMA", tutorialBtn: "[ INICIAR HACK ]",
             tutorialText: "OBJETIVO: Alinea los nodos para superar las defensas (3 o 4 en línea).\nCONTROLES: Arrastra el fondo para rotar, toca un nodo para inyectar datos.\nIA: El Sistema aprende de tus movimientos.\nWIPE DB: Formatea la memoria de la IA y los sectores superados.",
             thinking: "PENSANDO..."
         },
@@ -553,7 +560,7 @@
             manifesto: "Le Système observe mais n'enregistre pas.\nLa confidentialité est locale, la présence globale.\nLa liberté est dans le code qui ne dépend de rien.",
             wipeWarn: "ATTENTION: FORMATAGE DE LA BASE NEURONALE EN COURS.\nLES DONNÉES D'APPRENTISSAGE SERONT PERDUES.\n\nPROCÉDER AU DÉPASSEMENT GLOBAL?",
             bootLogs: ["INITIATION DU MODE PHOSPHORE VERT...", "CONTOURNEMENT DES PARE-FEUX: [ OK ]", "LIAISON QUANTIQUE: [ OK ]"],
-            tutorialTitle: "GUIDE_SYSTÈME", tutorialBtn: "[ DÉMARRER LE HACK ]",
+            guideLabel: "Afficher le guide", tutorialTitle: "GUIDE_SYSTÈME", tutorialBtn: "[ DÉMARRER LE HACK ]",
             tutorialText: "OBJECTIF : Alignez les nœuds pour franchir les défenses (3 ou 4 de suite).\nCONTRÔLES : Faites glisser pour pivoter, touchez un nœud pour injecter des données.\nIA : Le système apprend de vos mouvements.\nWIPE DB : Formate la mémoire de l'IA et les secteurs effacés.",
             thinking: "RÉFLEXION..."
         },
@@ -569,7 +576,7 @@
             manifesto: "Das System beobachtet, aber zeichnet nicht auf.\nPrivatsphäre ist lokal, Präsenz ist global.\nFreiheit liegt im Code, der von nichts abhängt.",
             wipeWarn: "WARNUNG: NEURONALE DATENBANK WIRD FORMATIERT.\nLERN-DATEN GEHEN VERLOREN.\n\nMIT GLOBALEM OVERRIDE FORTFAHREN?",
             bootLogs: ["GRÜNER PHOSPHOR MODUS INITIIERT...", "FIREWALLS UMGEHEN: [ OK ]", "QUANTEN-UPLINK: [ OK ]"],
-            tutorialTitle: "SYSTEM_HANDBUCH", tutorialBtn: "[ HACK STARTEN ]",
+            guideLabel: "Anleitung anzeigen", tutorialTitle: "SYSTEM_HANDBUCH", tutorialBtn: "[ HACK STARTEN ]",
             tutorialText: "ZIEL: Richten Sie Knoten aus, um die Verteidigung zu durchbrechen (3 oder 4 in einer Reihe).\nSTEUERUNG: Ziehen zum Drehen, Tippen zum Injizieren von Daten.\nKI: Das System lernt aus Ihren Zügen.\nWIPE DB: Formatiert den KI-Speicher und gelöschte Sektoren.",
             thinking: "DENKE NACH..."
         },
@@ -585,7 +592,7 @@
             manifesto: "システムは監視するが、記録はしない。\nプライバシーはローカルに、存在はグローバルに。\n自由は何にも依存しないコードの中にある。",
             wipeWarn: "警告：ニューラルデータベースのフォーマット中。\n学習データは失われます。\n\nグローバルオーバーライドを続行しますか？",
             bootLogs: ["グリーンフォスファーモード初期化中...", "ファイアウォールバイパス: [ OK ]", "量子アップリンク: [ OK ]"],
-            tutorialTitle: "システムガイド", tutorialBtn: "[ ハック開始 ]",
+            guideLabel: "ガイドを表示", tutorialTitle: "システムガイド", tutorialBtn: "[ ハック開始 ]",
             tutorialText: "目標: ノードを揃えて防御を突破せよ（3つまたは4つ）。\n操作: ドラッグで回転、タップでデータを注入。\nAI: システムはあなたの動きから学習する。\nWIPE DB: AIの記憶とクリアしたセクターをフォーマットする。",
             thinking: "思考中..."
         },
@@ -601,7 +608,7 @@
             manifesto: "系统观察但不记录。\n隐私是本地的，存在是全局的。\n自由存在于不依赖任何事物的代码中。",
             wipeWarn: "警告：神经数据库格式化中。\n学习数据将丢失。\n\n是否继续全局覆盖？",
             bootLogs: ["正在初始化绿色荧光模式...", "绕过防火墙: [ OK ]", "建立量子链接: [ OK ]"],
-            tutorialTitle: "系统指南", tutorialBtn: "[ 开始黑客攻击 ]",
+            guideLabel: "显示教程", tutorialTitle: "系统指南", tutorialBtn: "[ 开始黑客攻击 ]",
             tutorialText: "目标：对齐节点以突破防御（连续3或4个）。\n控制：拖动以旋转，点击节点以注入数据。\nAI：系统会从你的行动中学习。\nWIPE DB：格式化AI记忆和已清除的扇区。",
             thinking: "思考中..."
         },
@@ -617,7 +624,7 @@
             manifesto: "ᠰᠢᠰᠲ᠋ᠧᠮ ᠠᠵᠢᠭᠯᠠᠨ᠎ᠠ ᠭᠡᠬᠦᠳᠡᠭᠡᠨ ᠪᠢᠴᠢᠬᠦ ᠦᠭᠡᠢ.\nᠬᠤᠪᠢ ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠣᠷᠣᠨ ᠨᠤᠲᠤᠭ ᠲᠤ᠂ ᠣᠷᠣᠯᠴᠠᠭ᠎ᠠ ᠨᠢ ᠳᠡᠯᠡᠬᠡᠶᠢᠨᠬᠢ.\nᠡᠷᠬᠡ ᠴᠢᠯᠥᠭᠡ ᠨᠢ ᠶᠠᠭᠤᠨ ᠳᠤ ᠴᠤ ᠬᠠᠮᠢᠶᠠᠷᠤᠯ ᠦᠭᠡᠢ ᠻᠣᠳ᠋ ᠲᠤ ᠪᠠᠶᠢᠨ᠎ᠠ.",
             wipeWarn: "ᠠᠩᠬᠠᠷᠤᠭᠤᠯᠭ᠎ᠠ: DB ᠹᠣᠷᠮᠠᠲ᠋ ᠬᠢᠵᠦ ᠪᠠᠶᠢᠨ᠎ᠠ.\nᠥᠭᠭᠦᠭᠳᠡᠯ ᠤᠰᠲᠠᠨ᠎ᠠ.\n\nᠦᠷᠭᠦᠯᠵᠢᠯᠡᠬᠦ ᠶᠦ?",
             bootLogs: ["ᠡᠬᠢᠯᠡᠵᠦ ᠪᠠᠶᠢᠨ᠎ᠠ...", "ᠭᠠᠯᠲᠤ ᠬᠠᠨ᠎ᠠ ᠶᠢ ᠠᠯᠭᠠᠰᠠᠬᠤ: [ OK ]", "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ: [ OK ]"],
-            tutorialTitle: "ᠰᠢᠰᠲ᠋ᠧᠮ ᠤᠨ ᠤᠳᠤᠷᠢᠳᠤᠯᠭ᠎ᠠ", tutorialBtn: "[ ᠡᠬᠢᠯᠡᠬᠦ ]",
+            guideLabel: "ᠭᠠᠷ ᠤᠨ ᠠᠪᠤᠯᠭ᠎ᠠ", tutorialTitle: "ᠰᠢᠰᠲ᠋ᠧᠮ ᠤᠨ ᠤᠳᠤᠷᠢᠳᠤᠯᠭ᠎ᠠ", tutorialBtn: "[ ᠡᠬᠢᠯᠡᠬᠦ ]",
             tutorialText: "ᠵᠣᠷᠢᠯᠭ᠎ᠠ: ᠨᠣᠳ᠋ ᠢ ᠵᠢᠭᠰᠠᠭᠠᠬᠤ (3 ᠡᠰᠡᠪᠡᠯ 4).\nᠤᠳᠤᠷᠢᠳᠤᠯᠭ᠎ᠠ: ᠡᠷᠭᠢᠭᠦᠯᠬᠦ ᠶᠢᠨ ᠲᠤᠯᠠᠳᠠ ᠴᠢᠷᠴᠦ᠂ ᠥᠭᠭᠦᠭᠳᠡᠯ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠶᠢᠨ ᠲᠤᠯᠠᠳᠠ ᠲᠣᠪᠰᠢᠨ᠎ᠠ ᠤᠤ.\nAI: ᠰᠢᠰᠲ᠋ᠧᠮ ᠲᠠᠨ ᠤ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ ᠡᠴᠡ ᠰᠤᠷᠤᠯᠴᠠᠨ᠎ᠠ.\nWIPE DB: ᠣᠶᠤᠨ ᠤᠬᠠᠭᠠᠨ ᠪᠠ ᠰᠧᠻᠲ᠋ᠣᠷ ᠢ ᠹᠣᠷᠮᠠᠲ᠋ ᠬᠢᠨ᠎ᠡ.",
             thinking: "ᠪᠣᠳᠣᠵᠤ ᠪᠠᠶᠢᠨ᠎ᠠ..."
         }
@@ -646,6 +653,7 @@
         document.getElementById('t-wipe-btn').textContent = t('wipeBtn');
         document.getElementById('t-wipe-yes').textContent = t('wipeYes');
         document.getElementById('t-wipe-no').textContent = t('wipeNo');
+        document.getElementById('guide-label').textContent = t('guideLabel');
         document.getElementById('t-tut-title').textContent = t('tutorialTitle');
         document.getElementById('t-tut-start').textContent = t('tutorialBtn');
         document.getElementById('status').textContent = t('statusReady');
@@ -738,6 +746,8 @@
         setTimeout(() => {
             localStorage.removeItem(DB_KEY);
             localStorage.removeItem(SOLVED_KEY);
+            localStorage.removeItem(GUIDE_KEY);
+            configureGuide();
             
             const wipeScreen = document.getElementById('wipe-screen');
             wipeScreen.classList.remove('active');
@@ -804,6 +814,20 @@
         }, 500);
     }
 
+    const GUIDE_KEY = 'octacore-multicore:guide-completed';
+    const guideChoice = document.getElementById('guide-choice');
+    const replayGuide = document.getElementById('replay-guide');
+
+    function configureGuide() {
+        // Anche chi ha vinto prima di questo aggiornamento conosce già la guida.
+        const solved = getSolvedLevels();
+        let returning = Array.isArray(solved) && solved.length > 0;
+        try { returning = returning || localStorage.getItem(GUIDE_KEY) === '1'; } catch { /* Prima visita. */ }
+        guideChoice.classList.toggle('hidden', !returning);
+        replayGuide.checked = false;
+    }
+    configureGuide();
+
     let tutTimeout = null;
     function showTutorial() {
         const tutScreen = document.getElementById('tutorial-screen');
@@ -813,6 +837,7 @@
         tutScreen.classList.remove('hidden');
         void tutScreen.offsetWidth; 
         tutScreen.classList.add('active');
+        tutBtn.disabled = true;
         tutBtn.style.opacity = '0';
         tutBtn.style.pointerEvents = 'none';
         
@@ -831,6 +856,7 @@
                 tutTimeout = setTimeout(typeChar, 35); 
             } else {
                 contentSpan.innerHTML += '<br><br>';
+                tutBtn.disabled = false;
                 tutBtn.style.opacity = '1';
                 tutBtn.style.pointerEvents = 'auto';
             }
@@ -839,6 +865,10 @@
     }
 
     function closeTutorial() {
+        const start = document.getElementById('t-tut-start');
+        if (start.disabled) return;
+        start.disabled = true;
+        try { localStorage.setItem(GUIDE_KEY, '1'); } catch { /* La guida resta disponibile. */ }
         sysAudio.click();
         const cursorEl = document.getElementById('tut-cursor');
         if(cursorEl) cursorEl.classList.add('i-flash-active');
@@ -1086,7 +1116,11 @@
                 term.classList.add('hidden'); 
                 document.getElementById('term-content').innerHTML = ''; 
                 document.getElementById('main-hud').classList.remove('hidden'); 
-                showTutorial();
+                if (guideChoice.classList.contains('hidden') || replayGuide.checked) {
+                    showTutorial();
+                } else {
+                    startCurrentLevel();
+                }
             }, 500); 
         }, delay + 500);
     }
